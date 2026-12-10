@@ -12,6 +12,7 @@ Launch corridor: Miami / New York / Newark → Port of Spain.
 | `apps/mobile` | Expo SDK 58 app (React Native 0.88, Expo Router) for buyers and travellers |
 | `apps/web` | Next.js 16 site: landing, customs rules, trips, orders, admin |
 | `packages/core` | Shared business rules: fees, limits, order pipeline, refunds, matching, ratings, Zod schemas |
+| `packages/client` | Typed data access used by both apps (queries, SQL functions, Edge Function calls, status copy) |
 | `packages/db-tests` | Runs the Supabase migrations in in-memory Postgres and tests the order workflow and access rules |
 | `supabase/migrations` | Clean baseline schema with row-level security, workflow functions, storage and scheduled jobs |
 | `supabase/functions` | Edge Functions: checkout, Stripe webhook, payouts, Connect onboarding, Identity, handover code, cancel, disputes |
@@ -72,7 +73,22 @@ Edge Function secrets.
 The platform fee and the order transitions exist in TypeScript (`packages/core`) and in SQL
 (`platform_fee_cents`, `advance_order`). Change both together; the tests cover each side.
 
+## Trying it locally without Stripe
+
+Sign in with the email code, then mark your test accounts as verified in the SQL editor
+(Stripe Identity and Connect normally do this):
+
+```sql
+update profiles set identity_status = 'verified', payouts_enabled = true where id = '<user id>';
+```
+
+Payment needs Stripe test keys and the webhook (use `stripe listen --forward-to <functions url>/stripe-webhook`).
+
 ## Status
 
-Phase 0 foundations are in place. Phase 1 (core loop screens: sign-in, posting trips and requests,
-order timeline, chat, evidence uploads, admin) is next.
+- Phase 0 (foundations): done.
+- Phase 1 (core loop screens): built on web and mobile. Sign-in by email code, account with identity
+  and payout setup, post trips and requests, ranked matches, accept, pay, ship, inspect and declare
+  with photos, handover code, local post option, release payment, cancel, disputes, chat, ratings,
+  admin dispute decisions.
+- Not yet run against a live Supabase project and Stripe test account; that is the next step.

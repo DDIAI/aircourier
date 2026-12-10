@@ -25,7 +25,14 @@
     },
     "scheme": "aircourier",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "AirCourier uses the camera to photograph items you carry, as proof for customs and disputes.",
+          "photosPermission": "AirCourier attaches photos of items you carry to the order."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
