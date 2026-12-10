@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@aircourier/core"],
+  transpilePackages: ["@aircourier/core", "@aircourier/client"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -66,6 +66,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@aircourier/client':
+        specifier: workspace:*
+        version: link:../../packages/client
       '@aircourier/core':
         specifier: workspace:*
         version: link:../../packages/core

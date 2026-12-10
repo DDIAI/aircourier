@@ -15,7 +15,8 @@
     "react-dom": "19.3.1",
     "@aircourier/core": "workspace:*",
     "@supabase/supabase-js": "^2.120.0",
-    "@supabase/ssr": "^0.12.7"
+    "@supabase/ssr": "^0.12.7",
+    "@aircourier/client": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

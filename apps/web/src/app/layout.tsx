@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { NavUser } from "@/components/NavUser";
 
 export const metadata: Metadata = {
   title: { default: "AirCourier", template: "%s · AirCourier" },
@@ -15,10 +16,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
             <Link href="/" className="text-lg font-semibold text-brand-900">AirCourier</Link>
             <div className="flex gap-6 text-sm text-slate-600">
-              <Link href="/trips">Find a traveller</Link>
-              <Link href="/requests/new">Send an item</Link>
+              <Link href="/trips">Trips</Link>
+              <Link href="/requests">Requests</Link>
               <Link href="/customs">Customs rules</Link>
-              <Link href="/account/verify" className="font-medium text-brand-600">Sign in</Link>
+              <NavUser />
             </div>
           </nav>
         </header>
