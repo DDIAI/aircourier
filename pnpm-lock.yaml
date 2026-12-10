@@ -110,6 +110,19 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
+  packages/client:
+    dependencies:
+      '@aircourier/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@supabase/supabase-js':
+        specifier: ^2.120.0
+        version: 2.120.0
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+
   packages/core:
     dependencies:
       zod:
