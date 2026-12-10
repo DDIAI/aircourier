@@ -1,0 +1,12 @@
+{
+  "name": "@aircourier/db-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runs the Supabase migrations in an in-memory Postgres (PGlite) and checks the order workflow and access rules.",
+  "type": "module",
+  "scripts": { "test": "vitest run" },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "vitest": "^5.1.2"
+  }
+}
